@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sierra.ev with QWD | Sree Gokulam Motors</title>
+  <meta name="description" content="Book your Sierra.ev with QWD Dual Motor at Sree Gokulam Motors. Price starts at ₹18.79 Lakh*." />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =====================================================
+       1. HERO  (heading, QWD, tagline, BNCAP & T&C are inside the image)
+  ====================================================== -->
+  <section class="hero" id="home">
+
+    <a href="#home" class="hero__logo" data-aos="fade-down" data-aos-duration="800">
+      <img src="/assets/images/logo.png" alt="Sree Gokulam Motors" />
+    </a>
+
+    <div class="hero__media">
+      <picture>
+        <!-- Optional: a taller, cropped image for phones -->
+        <!-- <source media="(max-width: 767.98px)" srcset="assets/images/hero-mobile.png" /> -->
+        <img src="/assets/images/hero-img.png"
+             alt="Sierra.ev with QWD Dual Motor – legend hypercharged. BNCAP 5-star safety rating"
+             class="hero__img" width="2129" height="739" />
+      </picture>
+    </div>
+
+    <div class="hero__form-wrap">
+      <div class="booking-card" data-aos="fade-left" data-aos-delay="300">
+        <h2 class="booking-card__title">Book Your <span>Sierra.ev</span></h2>
+
+        <form id="bookingForm" class="booking-form js-lead-form" novalidate>
+          <div class="booking-form__group">
+            <i class="bi bi-person"></i>
+            <input type="text" name="name" class="booking-form__input" placeholder="Your Name*" required />
+            <small class="booking-form__error"></small>
+          </div>
+          <div class="booking-form__group">
+            <i class="bi bi-telephone"></i>
+            <input type="tel" name="mobile" class="booking-form__input" placeholder="Mobile Number*" maxlength="10" inputmode="numeric" required />
+            <small class="booking-form__error"></small>
+          </div>
+          <div class="booking-form__group">
+            <i class="bi bi-geo-alt"></i>
+            <select name="dealer" class="booking-form__input booking-form__select" required>
+              <option value="" selected disabled>Select Dealer*</option>
+              <option value="chennai">SGM - Chennai</option>
+              <option value="coimbatore">SGM - Coimbatore</option>
+              <option value="madurai">SGM - Madurai</option>
+            </select>
+            <small class="booking-form__error"></small>
+          </div>
+          <div class="booking-form__group">
+            <i class="bi bi-car-front"></i>
+            <select name="model" class="booking-form__input booking-form__select" required>
+              <option value="" selected disabled>Select Model*</option>
+              <option value="sierra-ev-qwd">Sierra.ev QWD</option>
+              <option value="sierra-ev-rwd">Sierra.ev RWD</option>
+            </select>
+            <small class="booking-form__error"></small>
+          </div>
+
+          <button type="submit" class="booking-form__btn">
+            <span class="btn-text">Submit</span> <i class="bi bi-arrow-right"></i>
+          </button>
+          <p class="booking-form__success" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       2. PRICE STRIP
+  ====================================================== -->
+  <section class="price-strip">
+    <div class="container-xl">
+      <div class="price-strip__wrap">
+        <div class="price-strip__item" data-aos="zoom-in">
+          <i class="bi bi-coin price-strip__icon"></i>
+          <div>
+            <p>price starts at</p>
+            <h3>₹18.79 Lakh*</h3>
+          </div>
+        </div>
+        <div class="price-strip__item" data-aos="zoom-in" data-aos-delay="150">
+          <i class="bi bi-tag price-strip__icon"></i>
+          <div>
+            <p>BaaS* price starts at</p>
+            <h3>₹11.99 Lakh*</h3>
+          </div>
+        </div>
+        <div class="price-strip__item" data-aos="zoom-in" data-aos-delay="300">
+          <i class="bi bi-lightning-charge price-strip__icon"></i>
+          <div>
+            <p>+Battery EMI of</p>
+            <h3>₹5.5 per km</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       3. QWD INTRO + SPEC CARD
+  ====================================================== -->
+  <section class="qwd-intro section-pad" id="qwd">
+    <div class="container-xl">
+      <h2 class="qwd-intro__title" data-aos="fade-up">
+        Sierra.ev with <span>QWD Dual Motor</span> Setup
+      </h2>
+      <p class="qwd-intro__subtitle" data-aos="fade-up" data-aos-delay="100">
+        Go Anywhere, Do Anything with Luxury Life Space with Indulgent Technology and Real life EV confidence.
+      </p>
+
+      <div class="spec-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="spec-card__item">
+          <i class="bi bi-lightning"></i>
+          <p>QWD Cumulative Power: <b class="count" data-count="306">306</b> PS<br />
+             RWD Power: <b class="count" data-count="238">238</b> PS</p>
+        </div>
+        <div class="spec-card__item">
+          <i class="bi bi-gear"></i>
+          <p>Cumulative<br />Torque: <b class="count" data-count="504">504</b> Nm</p>
+        </div>
+        <div class="spec-card__item">
+          <i class="bi bi-speedometer2"></i>
+          <p>0 to 100kmph<br /><b class="count" data-count="5.8" data-decimals="1">5.8</b>^ sec</p>
+        </div>
+        <div class="spec-card__item">
+          <i class="bi bi-shield-check"></i>
+          <p>Lifetime HV<br />Battery Pack<br />Warranty</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       4. GADA PERFORMANCE + LUXURY LIFESPACE
+  ====================================================== -->
+  <section class="highlights section-pad" id="highlights">
+    <div class="container-xl">
+      <div class="row g-4 g-lg-5">
+
+        <!-- GADA -->
+        <div class="col-lg-8 highlights__col highlights__col--left">
+          <h2 class="highlights__title" data-aos="fade-up">
+            <span>GADA</span> – Go Anywhere<br />Do Anything Performance
+          </h2>
+          <div class="row g-4">
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+              <h3 class="highlights__subtitle">QWD with Dual Motors Setup</h3>
+              <p class="highlights__text">Engineered for every adventure, the dual motor setup delivers intelligent all wheel drive, enhancing grip, stability, and confidence on any surface.</p>
+              <div class="img-card"><img src="/assets/images/section-imgs/qwd-chassis.png" alt="QWD dual motor chassis" loading="lazy" /></div>
+            </div>
+            <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+              <h3 class="highlights__subtitle">Boost Mode</h3>
+              <p class="highlights__text">Get a burst of torque and power in demanding situations. 0-100 kmph in 5.8^ sec.</p>
+              <div class="img-card"><img src="/assets/images/section-imgs/boost-mode.png" alt="Sierra.ev climbing a rocky hill" loading="lazy" /></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Luxury -->
+        <div class="col-lg-4 highlights__col" data-aos="fade-left" data-aos-delay="150">
+          <h2 class="highlights__title">Luxury Lifespace with Indulgent Technology</h2>
+          <h3 class="highlights__subtitle">Horizon View Triple Screen Infotainment Experience</h3>
+          <p class="highlights__text">Break past the basic. Three screens, one immersive experience.</p>
+          <div class="img-card" id="last-img"><img src="/assets/images/section-imgs/infotainment.png" alt="Triple screen dashboard" loading="lazy" /></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       5. EXTERIOR / INTERIOR VIEW
+  ====================================================== -->
+  <section class="view360" id="view">
+    <div class="view360__toggle" role="tablist" data-aos="fade-down">
+      <button class="view360__btn is-active" role="tab" aria-selected="true" data-view="exterior">Exterior</button>
+      <button class="view360__btn" role="tab" aria-selected="false" data-view="interior">Interior</button>
+    </div>
+    <div class="view360__stage">
+      <img src="/assets/images/section-imgs/exterior.png" alt="Sierra.ev exterior" class="view360__img is-active" data-view="exterior" loading="lazy" />
+      <img src="/assets/images/section-imgs/interior.png" alt="Sierra.ev interior" class="view360__img" data-view="interior" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- =====================================================
+       6. MEET THE VARIANTS
+  ====================================================== -->
+  <section class="variants section-pad" id="variants">
+    <div class="container-xl">
+      <h2 class="section-title" data-aos="fade-up">Meet the variants</h2>
+
+      <div class="row g-4 variants__row">
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+          <article class="variant-card">
+            <img src="/assets/images/section-imgs/variant-pure.png" alt="Sierra.ev Pure" class="variant-card__img" loading="lazy" />
+            <h3 class="variant-card__name">Pure</h3>
+            <p class="variant-card__label">Ex-showroom price* starts at –</p>
+            <p class="variant-card__price">₹18.79 Lakhs</p>
+            <ul class="variant-card__list">
+              <li>Ultra Glide Suspension</li>
+              <li>Voice Assisted Panoramic Sunroof</li>
+              <li>R18 Alloy Wheels</li>
+            </ul>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+          <article class="variant-card">
+            <img src="/assets/images/section-imgs/variant-adventure.png" alt="Sierra.ev Adventure" class="variant-card__img" loading="lazy" />
+            <h3 class="variant-card__name">Adventure</h3>
+            <p class="variant-card__label">Ex-showroom price* starts at –</p>
+            <p class="variant-card__price">₹20.99 Lakhs</p>
+            <ul class="variant-card__list">
+              <li>360° HD SVS with 4Sight Blind Spot</li>
+              <li>12 JBL Black™ Speakers with Dolby Atmos</li>
+              <li>Arcade.ev Suite with 30+ Apps</li>
+            </ul>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4 mx-md-auto" data-aos="fade-up" data-aos-delay="300">
+          <article class="variant-card">
+            <img src="/assets/images/section-imgs/variant-empowered.png" alt="Sierra.ev Empowered" class="variant-card__img" loading="lazy" />
+            <h3 class="variant-card__name">Empowered</h3>
+            <p class="variant-card__label">Ex-showroom price* starts at –</p>
+            <p class="variant-card__price">₹22.79 Lakhs</p>
+            <ul class="variant-card__list">
+              <li>QWD with Dual Motors Setup</li>
+              <li>Horizon View Triple Screen Infotainment Experience</li>
+              <li>Auto Park Assist (APA) with 15 features</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- =====================================================
+       7. KEY FEATURES (carousel – 16 cards)
+  ====================================================== -->
+  <section class="features section-pad" id="features">
+    <div class="container-xl">
+      <h2 class="section-title" data-aos="fade-up">Key Features</h2>
+
+      <div class="feature-carousel" data-aos="fade-up" data-aos-delay="100">
+
+        <button type="button" class="feature-carousel__arrow feature-carousel__arrow--prev" data-dir="prev" aria-label="Previous features">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+
+        <div class="feature-carousel__track" tabindex="0" aria-label="Key features carousel">
+
+          <article class="feature-card">
+            <div class="feature-card__img"><img src="/assets/images/featured-imgs/feature-1.png" alt="4 Way Powered Co-Driver Seat" loading="lazy" /></div>
+            <h3 class="feature-card__title">4 Way Powered Co-Driver Seat</h3>
+            <p class="feature-card__text">Experience enhanced comfort with power-adjustable seating, allowing the co-driver to effortlessly personalize their ideal seating position.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__img"><img src="/assets/images/featured-imgs/feature-2.png" alt="EV Route planner for Android Auto" loading="lazy" /></div>
+            <h3 class="feature-card__title">EV Route planner for Android Auto<sup>TM</sup></h3>
+            <p class="feature-card__text">India's first vehicle with EV Route Planner on Android Auto intelligently manages every journey by predicting battery at arrival, recommending charging stops, estimating charging time, and alerting drivers when required for seamless, and worry free EV travel.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__img"><img src="/assets/images/featured-imgs/feature-3.png" alt="12 JBL Black Speakers with Dolby Atmos" loading="lazy" /></div>
+            <h3 class="feature-card__title">12 JBL Black<sup>TM</sup> Speakers with Dolby Atmos</h3>
+            <p class="feature-card__text">Hear detail from all sides like you're inside the scene.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__img"><img src="/assets/images/featured-imgs/feature-4.png" alt="HypAR HUD with 19 Features" loading="lazy" /></div>
+            <h3 class="feature-card__title">HypAR HUD with 19 Features</h3>
+            <p class="feature-card__text">AR Heads-Up Display projects real-time guidance onto the windshield for a safer, more intuitive drive.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__img"><img src="/assets/images/featured-imgs/feature-5.png" alt="AirConsole" loading="lazy" /></div>
+            <h3 class="feature-card__title">AirConsole<sup>TM</sup></h3>
+            <p class="feature-card__text">AirConsole redefines in cabin entertainment by turning everyday pauses, whether during EV charging, waiting for family, or taking a break on a road trip into moments of shared fun.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__img"><img src="/assets/images/featured-imgs/feature-6.png" alt="DrivePay" loading="lazy" /></div>
+            <h3 class="feature-card__title">DrivePay<sup>¶</sup></h3>
+            <p class="feature-card__text">Make payments on the go — right from your car's screen with voice navigation.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__img"><img src="/assets/images/featured-imgs/feature-7.png" alt="R19 Alloys" loading="lazy" /></div>
+            <h3 class="feature-card__title">R19 Alloys</h3>
+            <p class="feature-card__text">Big, bold, and planted. Built to rule every road.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__img"><img src="/assets/images/featured-imgs/feature-8.png" alt="Digi Access" loading="lazy" /></div>
+            <h3 class="feature-card__title">Digi Access<sup>¹</sup></h3>
+            <p class="feature-card__text">Make your presence felt, with Proximity based lock and unlock through Digi Access.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__img"><img src="/assets/images/featured-imgs/feature-9.png" alt="Wireless Charger" loading="lazy" /></div>
+            <h3 class="feature-card__title">Wireless Charger</h3>
+            <p class="feature-card__text">Inductive charging. Your devices power up instantly, effortlessly.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__img"><img src="/assets/images/featured-imgs/feature-10.png" alt="Front Ventilated Seats" loading="lazy" /></div>
+            <h3 class="feature-card__title">Front Ventilated Seats</h3>
+            <p class="feature-card__text">Stay cool and comfortable with ventilated seats designed to keep you refreshed on every journey.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__img"><img src="/assets/images/featured-imgs/feature-11.png" alt="BreatheIQ Purifier with Ioniser & AQI Display" loading="lazy" /></div>
+            <h3 class="feature-card__title">BreatheIQ Purifier with Ioniser &amp; AQI Display</h3>
+            <p class="feature-card__text">Real-time air quality monitoring combined with advanced purification technology ensures a cleaner, more comfortable cabin atmosphere.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__img"><img src="/assets/images/featured-imgs/feature-12.png" alt="Vehicle to Vehicle (V2V)" loading="lazy" /></div>
+            <h3 class="feature-card__title">Vehicle to Vehicle (V2V)<sup>^^^</sup></h3>
+            <p class="feature-card__text">Share power with V2V charging.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__img"><img src="/assets/images/featured-imgs/feature-13.png" alt="Arcade.ev Suite with 30+ Apps" loading="lazy" /></div>
+            <h3 class="feature-card__title">Arcade.ev Suite with 30+ Apps<sup>~</sup></h3>
+            <p class="feature-card__text">Curated 30+ apps including Airconsole for entertainment, gaming, streaming and browsing from passenger infotainment &amp; Central Infotainment Screens.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__img"><img src="/assets/images/featured-imgs/feature-14.png" alt="Thigh Support Extender" loading="lazy" /></div>
+            <h3 class="feature-card__title">Thigh Support Extender</h3>
+            <p class="feature-card__text">Adjusts to your comfort, supports your every drive.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__img"><img src="/assets/images/featured-imgs/feature-15.png" alt="Light Saber LED DRLs with Welcome & Goodbye" loading="lazy" /></div>
+            <h3 class="feature-card__title">Light Saber LED DRLs with Welcome &amp; Goodbye</h3>
+            <p class="feature-card__text">Welcomes you in style, and signs off just as confidently.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card__img"><img src="/assets/images/featured-imgs/feature-16.png" alt="Electronic Stability Program" loading="lazy" /></div>
+            <h3 class="feature-card__title">Electronic Stability Program</h3>
+            <p class="feature-card__text">Traction mastery with 20 safety features. Vehicle stays planted. Control remains yours, always.</p>
+          </article>
+
+        </div>
+
+        <button type="button" class="feature-carousel__arrow feature-carousel__arrow--next" data-dir="next" aria-label="Next features">
+          <i class="bi bi-arrow-right"></i>
+        </button>
+
+        <div class="feature-carousel__dots" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- =====================================================
+       8. TAKE A TOUR + CHARGING NETWORK
+  ====================================================== -->
+  <section class="tour section-pad" id="tour">
+    <div class="container-xl">
+      <div class="row g-4 align-items-center">
+
+                <!-- ===== Take a tour : colour picker ===== -->
+        <div class="col-lg-4 tour__left" data-aos="fade-right">
+          <h2 class="section-title section-title--left">Take a tour</h2>
+
+          <div class="car-colors">
+
+            <!-- Car images (one per colour, stacked – active one is visible) -->
+            <div class="car-colors__stage">
+        <img src="/assets/images/tour-cars/car-1.png" alt="Sierra.ev in Rishikesh Rapids" class="car-colors__img is-active" data-color="rishikesh-rapids" />
+        <img src="/assets/images/tour-cars/car-2.png" alt="Sierra.ev in Yellow" class="car-colors__img" data-color="yellow" loading="lazy" />
+        <img src="/assets/images/tour-cars/car-3.png" alt="Sierra.ev in Pristine White" class="car-colors__img" data-color="pristine-white" loading="lazy" />
+        <img src="/assets/images/tour-cars/car-4.png" alt="Sierra.ev in Dark Grey" class="car-colors__img" data-color="dark-grey" loading="lazy" />
+        <img src="/assets/images/tour-cars/car-5.png" alt="Sierra.ev in Red" class="car-colors__img" data-color="red" loading="lazy" />
+        <img src="/assets/images/tour-cars/car-6.png" alt="Sierra.ev in Coorg Clouds" class="car-colors__img" data-color="coorg-clouds" loading="lazy" />
+        <img src="/assets/images/tour-cars/car-7.png" alt="Sierra.ev in Navy Blue" class="car-colors__img" data-color="navy-blue" loading="lazy" />
+            </div>
+
+            <!-- Colour dots (hover shows name) -->
+            <div class="car-colors__swatches" role="radiogroup" aria-label="Choose car colour">
+        <button type="button" class="car-colors__swatch is-active" role="radio" aria-checked="true"
+                data-color="rishikesh-rapids" data-name="Rishikesh Rapids" aria-label="Rishikesh Rapids" style="--swatch: #5f6e70;"></button>
+        <button type="button" class="car-colors__swatch" role="radio" aria-checked="false"
+                data-color="yellow" data-name="Yellow" aria-label="Yellow" style="--swatch: #e39b12;"></button>
+        <button type="button" class="car-colors__swatch is-light" role="radio" aria-checked="false"
+                data-color="pristine-white" data-name="Pristine White" aria-label="Pristine White" style="--swatch: #e7e5df;"></button>
+        <button type="button" class="car-colors__swatch" role="radio" aria-checked="false"
+                data-color="dark-grey" data-name="Dark Grey" aria-label="Dark Grey" style="--swatch: #6f7273;"></button>
+        <button type="button" class="car-colors__swatch" role="radio" aria-checked="false"
+                data-color="red" data-name="Red" aria-label="Red" style="--swatch: #6b0d0d;"></button>
+        <button type="button" class="car-colors__swatch" role="radio" aria-checked="false"
+                data-color="coorg-clouds" data-name="Coorg Clouds" aria-label="Coorg Clouds" style="--swatch: #a3a6a8;"></button>
+        <button type="button" class="car-colors__swatch" role="radio" aria-checked="false"
+                data-color="navy-blue" data-name="Navy Blue" aria-label="Navy Blue" style="--swatch: #14293a;"></button>
+            </div>
+
+            <!-- Book now -->
+            <a href="#home" class="car-colors__btn">Book Now <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <h2 class="charging__title">Ever growing<br /><span>charging network</span> in India</h2>
+          <p class="charging__text">With 33,000+ charging stations across the country, you can rest assured that we will have your journey covered. We also offer 24x7 emergency charging support in five cities as part of our seamless charging experience.</p>
+          <p class="charging__note">(Disclaimer – The below link will take you out of Tata motors domain)</p>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-left" data-aos-delay="200">
+          <div class="map-card">
+            <img src="/assets/images/section-imgs/india-map.png" alt="Charging network map of India" loading="lazy" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       9. WHY CHOOSE GOKULAM TATA
+  ====================================================== -->
+  <section class="why section-pad" id="why">
+    <div class="container-xl">
+      <h2 class="section-title" data-aos="fade-up">Why Choose Gokulam TATA?</h2>
+
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="why-card">
+            <i class="bi bi-shop why-card__icon"></i>
+            <h3 class="why-card__title">Largest Dealer Group</h3>
+            <p class="why-card__text">One of the largest dealer groups ensuring strong support, service and availability.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+          <div class="why-card">
+            <i class="bi bi-calendar-check why-card__icon"></i>
+            <h3 class="why-card__title">57 Years in Business</h3>
+            <p class="why-card__text">Our legacy of trust in the auto sector, built on customer value and long-term service.</p>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="why-card">
+            <i class="bi bi-people-fill why-card__icon"></i>
+            <h3 class="why-card__title">Trusted by Automobile Buyers</h3>
+            <p class="why-card__text">A reliable choice for seamless purchases, ownership experience and complete peace of mind.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       10. ENQUIRE NOW
+  ====================================================== -->
+  <section class="enquire" id="enquire" style="background-image: url('/assets/images/section-imgs/enquire-bg.png');">
+    <div class="enquire__overlay"></div>
+    <div class="container-xl enquire__container">
+      <div class="row g-4 alPorts: Focus on Ports Viewign-items-center">
+
+        <div class="col-lg-7" data-aos="fade-right">
+          <h2 class="enquire__title">Enquire now<br />for <span>Tata Sierra.ev</span></h2>
+        </div>
+
+        <div class="col-lg-5" data-aos="fade-left" data-aos-delay="150">
+          <div class="enquire-card">
+            <h3 class="enquire-card__title">Enquire now</h3>
+            <form id="enquireForm" class="booking-form booking-form--light js-lead-form" novalidate>
+              <div class="booking-form__group">
+                <i class="bi bi-person"></i>
+                <input type="text" name="name" class="booking-form__input" placeholder="Your Name*" required />
+                <small class="booking-form__error"></small>
+              </div>
+              <div class="booking-form__group">
+                <i class="bi bi-telephone"></i>
+                <input type="tel" name="mobile" class="booking-form__input" placeholder="Mobile Number*" maxlength="10" inputmode="numeric" required />
+                <small class="booking-form__error"></small>
+              </div>
+              <div class="booking-form__group">
+                <i class="bi bi-geo-alt"></i>
+                <select name="dealer" class="booking-form__input booking-form__select" required>
+                  <option value="" selected disabled>Select Dealer*</option>
+                  <option value="chennai">SGM - Chennai</option>
+                  <option value="coimbatore">SGM - Coimbatore</option>
+                  <option value="madurai">SGM - Madurai</option>
+                </select>
+                <small class="booking-form__error"></small>
+              </div>
+              <div class="booking-form__group">
+                <i class="bi bi-car-front"></i>
+                <select name="model" class="booking-form__input booking-form__select" required>
+                  <option value="" selected disabled>Select Model*</option>
+                  <option value="sierra-ev-qwd">Sierra.ev QWD</option>
+                  <option value="sierra-ev-rwd">Sierra.ev RWD</option>
+                </select>
+                <small class="booking-form__error"></small>
+              </div>
+
+              <button type="submit" class="booking-form__btn">
+                <span class="btn-text">Submit</span> <i class="bi bi-arrow-right"></i>
+              </button>
+              <p class="booking-form__success" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
