@@ -1,10 +1,24 @@
 /* =========================================================
-   SGM – Sierra.ev Landing Page scripts
+   SGM – Sierra.ev scripts (Landing page + Thank you page)
+   ---------------------------------------------------------
+   SETTINGS
    1. AOS init
-   2. Lead forms (hero "Book Your" + "Enquire now")
+   2. Lead forms  → Google Sheet → redirect to thank-you page
    3. Count-up numbers in spec card
    4. Exterior / Interior toggle
+   5. Key features carousel
+   6. Take a tour – colour picker
+   7. THANK YOU PAGE (runs only on thankyou.html)
 ========================================================= */
+
+/* ---------- SETTINGS ---------- */
+// Google Apps Script URL that saves leads to your Google Sheet
+const SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbz4gAiFFy1jgFF4Lw7Lja8-SuRSxpJrQxrLRIGJUufvx4UrXh9yH7HD7EZ81rMJ39a6/exec';
+
+// Page to open after a successful submit
+const THANK_YOU_PAGE = 'thankyou.html';
+
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -75,22 +89,40 @@ document.addEventListener('DOMContentLoaded', () => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       successMsg.textContent = '';
-      if (!validate()) return;
+      if (!validate()) return;                       // stop if any field is wrong
 
       submitBtn.disabled = true;
       btnText.textContent = 'Submitting...';
 
-      const formData = Object.fromEntries(new FormData(form));
-      formData.source = form.id;                 // which form was used
-      console.log('Lead data:', formData);
+      const selectedText = (select) => select.options[select.selectedIndex].text;
+      const lead = {
+        formType: form.id === 'enquireForm' ? 'Sierra.ev Enquiry' : 'Sierra.ev Booking',
+        name: nameInput.value.trim(),
+        mobile: mobileInput.value,
+        model: modelSelect.value,
+        modelLabel: selectedText(modelSelect),
+        outlet: selectedText(dealerSelect),          // same field name as your Google Sheet
+        dealerLabel: selectedText(dealerSelect),
+      };
 
-      // TODO: replace this timeout with your real API call (fetch / AJAX)
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        btnText.textContent = 'Submit';
-        successMsg.textContent = 'Thank you! Our team will contact you shortly.';
-        form.reset();
-      }, 1200);
+      // 1. Send to Google Sheet
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(lead),
+      })
+        .then(() => {
+          // 2. Save details for the thank-you page
+          sessionStorage.setItem('sierraLead', JSON.stringify(lead));
+          // 3. Redirect to the thank-you page
+          window.location.href = THANK_YOU_PAGE;
+        })
+        .catch(() => {
+          submitBtn.disabled = false;
+          btnText.textContent = 'Submit';
+          successMsg.textContent = 'Submission failed. Please check your internet and try again.';
+        });
     });
   };
 
@@ -145,7 +177,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   });
-});
 
   /* ---------- 5. KEY FEATURES CAROUSEL ---------- */
   document.querySelectorAll('.feature-carousel').forEach((carousel) => {
@@ -240,7 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
     startAutoplay();
   });
 
-    /* ---------- 6. TAKE A TOUR – COLOUR PICKER ---------- */
+  /* ---------- 6. TAKE A TOUR – COLOUR PICKER ---------- */
   document.querySelectorAll('.car-colors').forEach((box) => {
     const swatches = [...box.querySelectorAll('.car-colors__swatch')];
     const images = box.querySelectorAll('.car-colors__img');
@@ -278,136 +309,118 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  /* ---------- 7. THANK YOU PAGE (only runs on thankyou.html) ---------- */
+  if (document.querySelector('.ty-hero')) {
+    /* 7a. Show submitted details */
+    // Saved by script.js on the landing page just before redirecting here
+    let lead = null;
+    try {
+      lead = JSON.parse(sessionStorage.getItem('sierraLead'));
+    } catch (e) { lead = null; }
 
+    if (lead) {
+      // "Thank You, Rajesh!"
+      const firstName = (lead.name || '').trim().split(/\s+/)[0];
+      const nameEl = document.querySelector('.ty-hero__name');
+      if (firstName && nameEl) nameEl.textContent = `, ${firstName}`;
 
+      // Chips: model / dealer / mobile (masked)
+      const summary = document.querySelector('.ty-summary');
+      const values = {
+        model: lead.modelLabel || lead.model,
+        dealer: lead.dealerLabel || lead.dealer,
+        mobile: lead.mobile ? `+91 ${lead.mobile.slice(0, 2)}xxxxxx${lead.mobile.slice(-2)}` : '',
+      };
+      let shown = 0;
+      summary.querySelectorAll('.ty-summary__item').forEach((item) => {
+        const value = values[item.dataset.field];
+        if (value) {
+          item.querySelector('span').textContent = value;
+          shown++;
+        } else {
+          item.hidden = true;
+        }
+      });
+      if (shown) summary.hidden = false;
+    }
 
- //<!-- =====================================================
-    //Thankyou page Script
-//  ====================================================== -->
+    /* 7b. Footer year */
+    const yearEl = document.querySelector('.ty-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-/* =========================================================
-   SGM – Sierra.ev THANK YOU PAGE scripts
-   1. AOS init
-   2. Show submitted details (name, model, dealer, mobile)
-   3. Footer year
-   4. Customer reviews carousel
-========================================================= */
+    /* 7c. Reviews carousel */
+    document.querySelectorAll('.ty-carousel').forEach((carousel) => {
+      const track = carousel.querySelector('.ty-carousel__track');
+      const cards = [...track.children];
+      const dotsWrap = carousel.querySelector('.ty-carousel__dots');
+      const AUTOPLAY_MS = 4500;
+      let timer = null;
 
-document.addEventListener('DOMContentLoaded', () => {
+      const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+      const step = () => cards[0].getBoundingClientRect().width + gap();
+      const perView = () => Math.max(1, Math.round((track.clientWidth + gap()) / step()));
+      const maxScroll = () => track.scrollWidth - track.clientWidth;
+      const pageCount = () => Math.ceil((cards.length - perView()) / perView()) + 1;
 
-  /* ---------- 1. AOS ---------- */
-  if (window.AOS) {
-    AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true, offset: 60 });
+      const currentPage = () => {
+        if (track.scrollLeft >= maxScroll() - 4) return pageCount() - 1;
+        return Math.round(track.scrollLeft / (step() * perView()));
+      };
+
+      const goTo = (page) => {
+        const total = pageCount();
+        const p = (page + total) % total;                       // loops both ways
+        track.scrollTo({ left: Math.min(p * perView() * step(), maxScroll()), behavior: 'smooth' });
+      };
+
+      const updateDots = () => {
+        const page = currentPage();
+        [...dotsWrap.children].forEach((d, i) => d.classList.toggle('is-active', i === page));
+      };
+
+      const buildDots = () => {
+        dotsWrap.innerHTML = '';
+        for (let i = 0; i < pageCount(); i++) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'ty-carousel__dot';
+          dot.setAttribute('aria-label', `Go to page ${i + 1}`);
+          dot.addEventListener('click', () => { goTo(i); restart(); });
+          dotsWrap.appendChild(dot);
+        }
+        updateDots();
+      };
+
+      carousel.querySelector('[data-dir="prev"]').addEventListener('click', () => { goTo(currentPage() - 1); restart(); });
+      carousel.querySelector('[data-dir="next"]').addEventListener('click', () => { goTo(currentPage() + 1); restart(); });
+
+      let raf;
+      track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(updateDots); });
+
+      track.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); goTo(currentPage() + 1); }
+        if (e.key === 'ArrowLeft')  { e.preventDefault(); goTo(currentPage() - 1); }
+      });
+
+      // Autoplay (pauses on hover / touch / focus)
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const start = () => { if (!reduce && !timer) timer = setInterval(() => goTo(currentPage() + 1), AUTOPLAY_MS); };
+      const stop = () => { clearInterval(timer); timer = null; };
+      function restart() { stop(); start(); }
+
+      carousel.addEventListener('mouseenter', stop);
+      carousel.addEventListener('mouseleave', start);
+      carousel.addEventListener('focusin', stop);
+      carousel.addEventListener('focusout', start);
+      track.addEventListener('touchstart', stop, { passive: true });
+      track.addEventListener('touchend', () => setTimeout(start, 3000));
+
+      let resizeTimer;
+      window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(buildDots, 150); });
+
+      buildDots();
+      start();
+    });
   }
 
-  /* ---------- 2. SUBMITTED DETAILS ---------- */
-  // Saved by script.js on the landing page just before redirecting here
-  let lead = null;
-  try {
-    lead = JSON.parse(sessionStorage.getItem('sierraLead'));
-  } catch (e) { lead = null; }
-
-  if (lead) {
-    // "Thank You, Rajesh!"
-    const firstName = (lead.name || '').trim().split(/\s+/)[0];
-    const nameEl = document.querySelector('.ty-hero__name');
-    if (firstName && nameEl) nameEl.textContent = `, ${firstName}`;
-
-    // Chips: model / dealer / mobile (masked)
-    const summary = document.querySelector('.ty-summary');
-    const values = {
-      model: lead.modelLabel || lead.model,
-      dealer: lead.dealerLabel || lead.dealer,
-      mobile: lead.mobile ? `+91 ${lead.mobile.slice(0, 2)}xxxxxx${lead.mobile.slice(-2)}` : '',
-    };
-    let shown = 0;
-    summary.querySelectorAll('.ty-summary__item').forEach((item) => {
-      const value = values[item.dataset.field];
-      if (value) {
-        item.querySelector('span').textContent = value;
-        shown++;
-      } else {
-        item.hidden = true;
-      }
-    });
-    if (shown) summary.hidden = false;
-  }
-
-  /* ---------- 3. FOOTER YEAR ---------- */
-  const yearEl = document.querySelector('.ty-year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  /* ---------- 4. REVIEWS CAROUSEL ---------- */
-  document.querySelectorAll('.ty-carousel').forEach((carousel) => {
-    const track = carousel.querySelector('.ty-carousel__track');
-    const cards = [...track.children];
-    const dotsWrap = carousel.querySelector('.ty-carousel__dots');
-    const AUTOPLAY_MS = 4500;
-    let timer = null;
-
-    const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
-    const step = () => cards[0].getBoundingClientRect().width + gap();
-    const perView = () => Math.max(1, Math.round((track.clientWidth + gap()) / step()));
-    const maxScroll = () => track.scrollWidth - track.clientWidth;
-    const pageCount = () => Math.ceil((cards.length - perView()) / perView()) + 1;
-
-    const currentPage = () => {
-      if (track.scrollLeft >= maxScroll() - 4) return pageCount() - 1;
-      return Math.round(track.scrollLeft / (step() * perView()));
-    };
-
-    const goTo = (page) => {
-      const total = pageCount();
-      const p = (page + total) % total;                       // loops both ways
-      track.scrollTo({ left: Math.min(p * perView() * step(), maxScroll()), behavior: 'smooth' });
-    };
-
-    const updateDots = () => {
-      const page = currentPage();
-      [...dotsWrap.children].forEach((d, i) => d.classList.toggle('is-active', i === page));
-    };
-
-    const buildDots = () => {
-      dotsWrap.innerHTML = '';
-      for (let i = 0; i < pageCount(); i++) {
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'ty-carousel__dot';
-        dot.setAttribute('aria-label', `Go to page ${i + 1}`);
-        dot.addEventListener('click', () => { goTo(i); restart(); });
-        dotsWrap.appendChild(dot);
-      }
-      updateDots();
-    };
-
-    carousel.querySelector('[data-dir="prev"]').addEventListener('click', () => { goTo(currentPage() - 1); restart(); });
-    carousel.querySelector('[data-dir="next"]').addEventListener('click', () => { goTo(currentPage() + 1); restart(); });
-
-    let raf;
-    track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(updateDots); });
-
-    track.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(currentPage() + 1); }
-      if (e.key === 'ArrowLeft')  { e.preventDefault(); goTo(currentPage() - 1); }
-    });
-
-    // Autoplay (pauses on hover / touch / focus)
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const start = () => { if (!reduce && !timer) timer = setInterval(() => goTo(currentPage() + 1), AUTOPLAY_MS); };
-    const stop = () => { clearInterval(timer); timer = null; };
-    function restart() { stop(); start(); }
-
-    carousel.addEventListener('mouseenter', stop);
-    carousel.addEventListener('mouseleave', start);
-    carousel.addEventListener('focusin', stop);
-    carousel.addEventListener('focusout', start);
-    track.addEventListener('touchstart', stop, { passive: true });
-    track.addEventListener('touchend', () => setTimeout(start, 3000));
-
-    let resizeTimer;
-    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(buildDots, 150); });
-
-    buildDots();
-    start();
-  });
 });
