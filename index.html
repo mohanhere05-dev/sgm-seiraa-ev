@@ -20,6 +20,18 @@
 
   <!-- Custom CSS -->
   <link rel="stylesheet" href="style.css" />
+  <script>
+    !function(w,d,s,u){
+      if(w.oaiq)return;
+      var q=function(){q.q.push(arguments)};
+      q.q=[];w.oaiq=q;
+      var j=d.createElement(s);j.async=1;j.src=u;
+      var f=d.getElementsByTagName(s)[0];
+      f.parentNode.insertBefore(j,f);
+    }(window,document,"script",
+      "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+    oaiq("init",{pixelId:"8M5U339drCVzYB8e7hqETw",debug:true});
+  </script>
 </head>
 <body>
 
@@ -60,19 +72,12 @@
           <div class="booking-form__group">
             <i class="bi bi-geo-alt"></i>
             <select name="dealer" class="booking-form__input booking-form__select" required>
-              <option value="" selected disabled>Select Dealer*</option>
-              <option value="chennai">SGM - Chennai</option>
-              <option value="coimbatore">SGM - Coimbatore</option>
-              <option value="madurai">SGM - Madurai</option>
-            </select>
-            <small class="booking-form__error"></small>
-          </div>
-          <div class="booking-form__group">
-            <i class="bi bi-car-front"></i>
-            <select name="model" class="booking-form__input booking-form__select" required>
-              <option value="" selected disabled>Select Model*</option>
-              <option value="sierra-ev-qwd">Sierra.ev QWD</option>
-              <option value="sierra-ev-rwd">Sierra.ev RWD</option>
+              <option value="" selected>Choose Outlet*</option>
+              <option value="anna-nagar">Anna Nagar</option>
+              <option value="chengalpet">Chengalpet</option>
+              <option value="chromepet">Chromepet</option>
+              <option value="kattupakkam">Kattupakkam</option>
+              <option value="t-nagar">T Nagar</option>
             </select>
             <small class="booking-form__error"></small>
           </div>
@@ -504,19 +509,12 @@
               <div class="booking-form__group">
                 <i class="bi bi-geo-alt"></i>
                 <select name="dealer" class="booking-form__input booking-form__select" required>
-                  <option value="" selected disabled>Select Dealer*</option>
-                  <option value="chennai">SGM - Chennai</option>
-                  <option value="coimbatore">SGM - Coimbatore</option>
-                  <option value="madurai">SGM - Madurai</option>
-                </select>
-                <small class="booking-form__error"></small>
-              </div>
-              <div class="booking-form__group">
-                <i class="bi bi-car-front"></i>
-                <select name="model" class="booking-form__input booking-form__select" required>
-                  <option value="" selected disabled>Select Model*</option>
-                  <option value="sierra-ev-qwd">Sierra.ev QWD</option>
-                  <option value="sierra-ev-rwd">Sierra.ev RWD</option>
+                  <option value="" selected>Choose outlet*</option>
+                  <option value="anna-nagar">Anna Nagar</option>
+                  <option value="chengalpet">Chengalpet</option>
+                  <option value="chromepet">Chromepet</option>
+                  <option value="kattupakkam">Kattupakkam</option>
+                  <option value="t-nagar">T Nagar</option>
                 </select>
                 <small class="booking-form__error"></small>
               </div>

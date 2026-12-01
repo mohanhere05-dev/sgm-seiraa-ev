@@ -14,7 +14,7 @@
 /* ---------- SETTINGS ---------- */
 // Google Apps Script URL that saves leads to your Google Sheet
 const SCRIPT_URL =
-  'https://script.google.com/macros/s/AKfycbz4gAiFFy1jgFF4Lw7Lja8-SuRSxpJrQxrLRIGJUufvx4UrXh9yH7HD7EZ81rMJ39a6/exec';
+  'https://script.google.com/macros/s/AKfycbyrBZA0mwrVFtg8HNKEnkgSa0NX4G6Py1rX_-US0eY6I5rE9YLIwgU3wlhnlhD3P-zH/exec';
 
 // Page to open after a successful submit
 const THANK_YOU_PAGE = 'thankyou.html';
@@ -32,132 +32,125 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---------- 2. LEAD FORMS ---------- */
-  const setupLeadForm = (form) => {
-    const nameInput = form.querySelector('[name="name"]');
-    const mobileInput = form.querySelector('[name="mobile"]');
-    const dealerSelect = form.querySelector('[name="dealer"]');
-    const modelSelect = form.querySelector('[name="model"]');
-    const submitBtn = form.querySelector('.booking-form__btn');
-    const btnText = submitBtn.querySelector('.btn-text');
-    const successMsg = form.querySelector('.booking-form__success');
-    const fields = [nameInput, mobileInput, dealerSelect, modelSelect];
+  
+/* ---------- 2. LEAD FORMS ---------- */
 
-    // Digits only in mobile field
-    mobileInput.addEventListener('input', () => {
-      mobileInput.value = mobileInput.value.replace(/\D/g, '').slice(0, 10);
-    });
+const setupLeadForm = (form) => {
 
-    const showError = (field, message) => {
-      field.classList.add('is-error');
-      field.parentElement.querySelector('.booking-form__error').textContent = message;
-    };
+  const nameInput = form.querySelector('[name="name"]');
+  const mobileInput = form.querySelector('[name="mobile"]');
+  const dealerSelect = form.querySelector('[name="dealer"]');
 
-    const clearError = (field) => {
-      field.classList.remove('is-error');
-      field.parentElement.querySelector('.booking-form__error').textContent = '';
-    };
+  const submitBtn = form.querySelector('.booking-form__btn');
+  const btnText = submitBtn.querySelector('.btn-text');
+  const successMsg = form.querySelector('.booking-form__success');
 
-    fields.forEach((field) => {
-      field.addEventListener('input', () => clearError(field));
-      field.addEventListener('change', () => clearError(field));
-    });
+  const fields = [nameInput, mobileInput, dealerSelect];
 
-    const validate = () => {
-      let valid = true;
-      const name = nameInput.value.trim();
+  // Mobile number validation
+  mobileInput.addEventListener('input', () => {
+    mobileInput.value = mobileInput.value.replace(/\D/g, '').slice(0, 10);
+  });
 
-      if (name.length < 3 || !/^[a-zA-Z\s.]+$/.test(name)) {
-        showError(nameInput, 'Please enter a valid name');
-        valid = false;
-      }
-      if (!/^[6-9]\d{9}$/.test(mobileInput.value)) {         // Indian mobile
-        showError(mobileInput, 'Enter a valid 10-digit mobile number');
-        valid = false;
-      }
-      if (!dealerSelect.value) {
-        showError(dealerSelect, 'Please select a dealer');
-        valid = false;
-      }
-      if (!modelSelect.value) {
-        showError(modelSelect, 'Please select a model');
-        valid = false;
-      }
-      return valid;
-    };
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      successMsg.textContent = '';
-      if (!validate()) return;                       // stop if any field is wrong
-
-      submitBtn.disabled = true;
-      btnText.textContent = 'Submitting...';
-
-      const selectedText = (select) => select.options[select.selectedIndex].text;
-      const lead = {
-        formType: form.id === 'enquireForm' ? 'Sierra.ev Enquiry' : 'Sierra.ev Booking',
-        name: nameInput.value.trim(),
-        mobile: mobileInput.value,
-        model: modelSelect.value,
-        modelLabel: selectedText(modelSelect),
-        outlet: selectedText(dealerSelect),          // same field name as your Google Sheet
-        dealerLabel: selectedText(dealerSelect),
-      };
-
-      // 1. Send to Google Sheet
-      fetch(SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(lead),
-      })
-        .then(() => {
-          // 2. Save details for the thank-you page
-          sessionStorage.setItem('sierraLead', JSON.stringify(lead));
-          // 3. Redirect to the thank-you page
-          window.location.href = THANK_YOU_PAGE;
-        })
-        .catch(() => {
-          submitBtn.disabled = false;
-          btnText.textContent = 'Submit';
-          successMsg.textContent = 'Submission failed. Please check your internet and try again.';
-        });
-    });
+  const showError = (field, message) => {
+    field.classList.add('is-error');
+    field.parentElement.querySelector('.booking-form__error').textContent = message;
   };
 
-  document.querySelectorAll('.js-lead-form').forEach(setupLeadForm);
-
-  /* ---------- 3. COUNT-UP NUMBERS ---------- */
-  const counters = document.querySelectorAll('.count');
-
-  const animateCount = (el) => {
-    const target = parseFloat(el.dataset.count);
-    const decimals = parseInt(el.dataset.decimals || '0', 10);
-    const duration = 1500;
-    const start = performance.now();
-
-    const tick = (now) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = (target * eased).toFixed(decimals);
-      if (progress < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
+  const clearError = (field) => {
+    field.classList.remove('is-error');
+    field.parentElement.querySelector('.booking-form__error').textContent = '';
   };
 
-  if ('IntersectionObserver' in window && counters.length) {
-    const counterObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animateCount(entry.target);
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.6 });
+  fields.forEach((field) => {
+    field.addEventListener('input', () => clearError(field));
+    field.addEventListener('change', () => clearError(field));
+  });
 
-    counters.forEach((el) => counterObserver.observe(el));
-  }
+  const validate = () => {
+
+    let valid = true;
+    const name = nameInput.value.trim();
+
+    if (name.length < 3 || !/^[a-zA-Z\s.]+$/.test(name)) {
+      showError(nameInput, 'Please enter a valid name');
+      valid = false;
+    }
+
+    if (!/^[6-9]\d{9}$/.test(mobileInput.value)) {
+      showError(mobileInput, 'Enter a valid 10-digit mobile number');
+      valid = false;
+    }
+
+    if (!dealerSelect.value) {
+      showError(dealerSelect, 'Please select a dealer');
+      valid = false;
+    }
+
+    return valid;
+  };
+
+  form.addEventListener('submit', (e) => {
+
+    e.preventDefault();
+
+    successMsg.textContent = '';
+
+    if (!validate()) return;
+
+    submitBtn.disabled = true;
+    btnText.textContent = 'Submitting...';
+
+    const selectedText = (select) =>
+      select.options[select.selectedIndex].text;
+
+    const lead = {
+
+      formType: form.id === 'enquireForm'
+        ? 'Sierra.ev Enquiry'
+        : 'Sierra.ev Booking',
+
+      name: nameInput.value.trim(),
+      mobile: mobileInput.value,
+      dealerLabel: selectedText(dealerSelect),
+      outlet: selectedText(dealerSelect)
+
+    };
+
+    // Send lead to Google Sheets
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify(lead)
+
+    })
+
+    .then(() => {
+
+      sessionStorage.setItem('sierraLead', JSON.stringify(lead));
+
+      window.location.href = THANK_YOU_PAGE;
+
+    })
+
+    .catch(() => {
+
+      submitBtn.disabled = false;
+      btnText.textContent = 'Submit';
+
+      successMsg.textContent =
+        'Submission failed. Please check your internet and try again.';
+
+    });
+
+  });
+};
+
+document.querySelectorAll('.js-lead-form').forEach(setupLeadForm);
+
 
   /* ---------- 4. EXTERIOR / INTERIOR TOGGLE ---------- */
   const viewButtons = document.querySelectorAll('.view360__btn');
